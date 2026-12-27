@@ -49,7 +49,10 @@
 4. **[Track 4 · 双 EXPEED 6 实验性研究预览（Z7 II / Z6 II）](experimental/dual_expeed6/)**
    - 已完成彩色 `B2-PureFix+V32` 和面向 Z7 II 原生 `384×256 Y8` 的灰度 `G4+V32`。两者依次从四个头候选中复核并微调框，再对第一名寻找眼睛。纯整数参考与冻结 ARMv7-A `SMLAD` 验证结果在 7 帧上逐层相差 0 bit。
    - 尚未在物理 Z7 II / Z6 II 上验证。下一步与 [OpenFurryAF-Data](https://github.com/ye602a/OpenFurryAF-Data) 协作补齐跨角色、跨场次和空景序列，分开校准首捕和续锁。与机主核实灰度及彩色读帧、副 E6 双核耗时、三档灵敏度和原厂 AF-C 闭环合焦。
-5. **「远期 PCNNP 编译器扩展与 `48×32` 高密头研究（Gate B → C → D）」** — *按证据纪律暂停待物理夹具*
+5. **「Z5II 通用插件底座与单底座共存（[Konestra-Z5II](https://github.com/ye602a/Konestra-Z5II)）」** — *底座 `v0.2.0` 已实机验证，`M4` 共存原型离线收口中*
+   - **互链缘由与边界**：在为 Z5II 寻找可长期演进、可一键 `revert` 的卡载插件底座过程中，作者将与特定拍摄题材无关的通用 `Fenestra v1.0` 底座独立拆分为 **[Konestra-Z5II](https://github.com/ye602a/Konestra-Z5II)**（按上游 Fenestra 体系采用 `PolyForm-Noncommercial-1.0.0`，与本仓 `CC BY-NC-SA 4.0` 严格分仓解耦，面向所有 Z5II 摄影师）。目前 `Konestra-Z5II v0.2.0` 已在物理 Z5II `C 1.20` 完成 7 单元安全底座（Safe Format / 可选 Virtual NVM / 双卡槽 / 29 语言）与 0 新增 NOR 纯 SD 社区 WLM / OpenVG 渲染实机验收。
+   - **后续融合计划**：下一阶段 `M4` 将在独立红队审计与物理实机 IPU 活跃窗口验证全部闭合后，探索单一低侵入底座同时承载通用 Fenestra 插件与 `FurryKON` 兽装对焦热加载，避免 Z5II 用户二选一（在 `M4` 通过实机验收前，两仓继续独立安装使用）。
+6. **「远期 PCNNP 编译器扩展与 `48×32` 高密头研究（Gate B → C → D）」** — *按证据纪律暂停待物理夹具*
    - 离线审计已核验 `1104`/`710`/`1100` 的 `8xxx` 扩展结构与 4 处同 selector 混装 lane 跳连原语；同时也已实锤在现有 `754` BA2 解码器上直接追加 `48×32` 第三头会撞上输出区长度超 16 位立即数、`Object` 工作区越界覆盖 `+320` 与 18 条 Rank 曲线撞 Gate 三道硬墙。
    - 因 `8xxx` 相位排列与后处理细节在无真机物理输出夹具时存在多解，Gate B 当前按证据纪律暂停，待后续取得物理夹具后再重启 Gate B → C → D 阶梯验证。
 
@@ -102,6 +105,9 @@
 4. **[Track 4 · Dual EXPEED 6 experimental research preview for Z7 II / Z6 II](experimental/dual_expeed6/)**
    - Color `B2-PureFix+V32` and grayscale `G4+V32` targeting native Z7 II `384×256 Y8` shortlist four heads, verify and refine the boxes, then search the winner for eyes. Both integer cascades matched the frozen ARMv7-A `SMLAD` results layer by layer across seven frames with a 0-bit difference.
    - Neither camera has been tested physically. Gather more characters, sessions and empty scenes through [OpenFurryAF-Data](https://github.com/ye602a/OpenFurryAF-Data) for separate acquisition and retention calibration. Work with owners to verify native inputs, secondary E6 dual-core timing, three sensitivity settings and closed-loop stock AF-C focus.
-5. **Long-Term PCNNP Compiler Extensions & `48×32` Head Research (Gate B → C → D)** — *Paused Pending Hardware Fixtures*
+5. **Z5II General Plugin Base & Single-Base Coexistence ([Konestra-Z5II](https://github.com/ye602a/Konestra-Z5II))** — *Base `v0.2.0` Live-Verified; `M4` Coexistence Prototype Offline*
+   - **Why cross-linked & boundary**: While seeking a clean, revertable card-boot base for Z5II, the author spun off the subject-agnostic `Fenestra v1.0` runtime into **[Konestra-Z5II](https://github.com/ye602a/Konestra-Z5II)** (`PolyForm-Noncommercial-1.0.0`, kept strictly separate from FurryKON's `CC BY-NC-SA 4.0` for all Z5II photographers). `Konestra-Z5II v0.2.0` is live-verified on physical Z5II `C 1.20` (7-unit Safe Format / opt-in Virtual NVM / dual-slot / 29 languages + 0-new-NOR pure-SD portable WLM & OpenVG rendering).
+   - **Planned coexistence**: After `M4` clears independent red-team review and live IPU verification, we plan to support single-base coexistence so Z5II users can run both general Fenestra plugins and `FurryKON` hot-loaded AF weights on one card without choosing one over the other (until then, both repositories remain installed independently).
+6. **Long-Term PCNNP Compiler Extensions & `48×32` Head Research (Gate B → C → D)** — *Paused Pending Hardware Fixtures*
    - Offline audits verified the `8xxx` upsampling structure and 4 same-selector lane-mixing skip primitives in `1104`/`710`/`1100`, alongside three stock `754` BA2 hard limits (`0x1A000` > signed 16-bit `addi`, `Object` overflow past `+320`, and 18-curve Rank-Table colliding with gates at `01F89F44`).
    - Because `8xxx` phase ordering and post-processing remain ambiguous without physical hardware output fixtures, Gate B is paused under evidence discipline until physical fixtures are available.
